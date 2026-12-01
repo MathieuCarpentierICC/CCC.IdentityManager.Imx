@@ -1,1 +1,46 @@
-<p>my-team-page works!</p>
+<div class="ccc-my-team">
+  <div class="ccc-my-team__header">
+    <h2>My team</h2>
+    <button mat-stroked-button color="primary" [disabled]="team.loading()" (click)="onRefresh()">Refresh</button>
+  </div>
+
+  <p class="ccc-my-team__summary">
+    {{ team.count() }} member(s) · {{ team.inactiveCount() }} inactive · {{ team.externalCount() }} external
+  </p>
+
+  @if (team.loading()) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  @if (team.error(); as message) {
+    <p class="ccc-my-team__error">{{ message }}</p>
+  }
+
+  <table class="ccc-my-team__table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (member of team.members(); track member.uid) {
+        <tr>
+          <td>{{ member.displayName }}</td>
+          <td>{{ member.email }}</td>
+          <td>
+            {{ member.isInactive ? 'Inactive' : 'Active' }}
+            @if (member.isExternal) {
+              (external)
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3">No team members found.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -43,6 +43,7 @@ import { RpsConfigModule } from 'rps';
 import { SacConfigModule } from 'sac';
 import { TsbConfigModule } from 'tsb';
 import { CccConfigModule } from 'ccc';
+import { CccteamConfigModule } from 'cccteam';
 
 @Injectable({ providedIn: 'root' })
 export class PortalDynamicModuleImportService extends DynamicModuleImportService {
@@ -155,6 +156,14 @@ export class PortalDynamicModuleImportService extends DynamicModuleImportService
         return [CccConfigModule];
       };
       await this.loadModule(module, callback);
+    }
+
+    const cccteam = modules.find((m) => m.Container === 'cccteam');
+    if (cccteam) {
+      await this.loadModule(cccteam, async () => {
+        await import('cccteam');
+        return [CccteamConfigModule];
+      });
     }
   }
 }

@@ -1,1 +1,11 @@
-<p>my-team-tile works!</p>
+@if (isManager()) {
+  <imx-badge-tile
+    caption="My team"
+    tooltip="Identities reporting directly to you"
+    identifier="ccc-my-team"
+    [value]="team.count().toString()"
+    [loadingState]="team.loading()"
+    (actionClick)="openTeamPage()"
+  >
+  </imx-badge-tile>
+}

@@ -27,7 +27,17 @@ export class MyTeamService {
   public readonly error = this.errorState.asReadonly();
 
   // Derived values, recomputed automatically when membersState changes
+  // [ORIGINAL CODE]
   public readonly count = computed(() => this.membersState().length);
+
+  // [TEST CODE] shows when 'count' is computed.
+  /*
+  public readonly count = computed(() => {
+    console.log('count formula ran'); // TEMPORARY — remove after the experiment
+    return this.membersState().length;
+  });
+  */
+
   public readonly inactiveCount = computed(() => this.membersState().filter((m) => m.isInactive).length);
   public readonly externalCount = computed(() => this.membersState().filter((m) => m.isExternal).length);
 
