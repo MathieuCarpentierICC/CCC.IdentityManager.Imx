@@ -11,9 +11,16 @@
     },
 
     {
-      "label": "1im | ccc | ng build build ccc (production)",
+      "label": "1im | ccc | nx build build ccc watch (production)",
       "type": "shell",
-      "command": "npx ng build ccc --configuration production",
+      "command": "npx nx build ccc --configuration production --watch",
+      "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
+      "problemMatcher": []
+    },
+    {
+      "label": "1im | ccc | nx build build ccc watch (development)",
+      "type": "shell",
+      "command": "npx nx build ccc --configuration development --watch",
       "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
       "problemMatcher": []
     }

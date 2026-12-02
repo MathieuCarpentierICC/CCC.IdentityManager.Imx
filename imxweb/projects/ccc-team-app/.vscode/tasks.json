@@ -9,11 +9,17 @@
       "isBackground": true,
       "problemMatcher": []
     },
-
     {
-      "label": "1im | ccc-team-app | ng build build ccc-team-app (production)",
+      "label": "1im | ccc-team-app | nx build build ccc-team-app watch (production)",
       "type": "shell",
-      "command": "npx ng build ccc-team-app --configuration production",
+      "command": "npx nx build ccc-team-app --configuration production --watch",
+      "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
+      "problemMatcher": []
+    },
+    {
+      "label": "1im | ccc-team-app | nx build build ccc-team-app watch (development)",
+      "type": "shell",
+      "command": "npx nx build ccc-team-app --configuration development --watch",
       "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
       "problemMatcher": []
     }

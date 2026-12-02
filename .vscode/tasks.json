@@ -18,7 +18,6 @@
     {
       "label": "1im | repo | build qer & qbm",
       "type": "shell",
-
       "command": "npx nx build qer",
       "options": { "cwd": "${workspaceFolder}/imxweb" },
       "group": "build",
