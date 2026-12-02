@@ -14,14 +14,30 @@
       "type": "shell",
       "command": "npx nx build ccc-team-app --configuration production --watch",
       "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
-      "problemMatcher": []
+      "problemMatcher": {
+        "owner": "cccteamapp-watch",
+        "pattern": { "regexp": "^__never__$" },
+        "background": {
+          "activeBegin": true,
+          "beginsPattern": "Building entry point|File change detected",
+          "endsPattern": "Watching for file changes"
+        }
+      }
     },
     {
       "label": "1im | ccc-team-app | nx build build ccc-team-app watch (development)",
       "type": "shell",
       "command": "npx nx build ccc-team-app --configuration development --watch",
       "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
-      "problemMatcher": []
+      "problemMatcher": {
+        "owner": "cccteamapp-watch",
+        "pattern": { "regexp": "^__never__$" },
+        "background": {
+          "activeBegin": true,
+          "beginsPattern": "Building entry point|File change detected",
+          "endsPattern": "Watching for file changes"
+        }
+      }
     }
   ]
 }

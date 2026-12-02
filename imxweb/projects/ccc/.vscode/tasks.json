@@ -9,20 +9,35 @@
       "isBackground": true,
       "problemMatcher": []
     },
-
     {
       "label": "1im | ccc | nx build build ccc watch (production)",
       "type": "shell",
       "command": "npx nx build ccc --configuration production --watch",
       "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
-      "problemMatcher": []
+      "problemMatcher": {
+        "owner": "ccc-watch",
+        "pattern": { "regexp": "^__never__$" },
+        "background": {
+          "activeBegin": true,
+          "beginsPattern": "Building entry point|File change detected",
+          "endsPattern": "Watching for file changes"
+        }
+      }
     },
     {
       "label": "1im | ccc | nx build build ccc watch (development)",
       "type": "shell",
       "command": "npx nx build ccc --configuration development --watch",
       "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
-      "problemMatcher": []
+      "problemMatcher": {
+        "owner": "ccc-watch",
+        "pattern": { "regexp": "^__never__$" },
+        "background": {
+          "activeBegin": true,
+          "beginsPattern": "Building entry point|File change detected",
+          "endsPattern": "Watching for file changes"
+        }
+      }
     }
   ]
 }
