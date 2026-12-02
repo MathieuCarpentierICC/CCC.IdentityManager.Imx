@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "1IM: API Server (imxclient)",
+      "label": "1im | repo | api server (imxclient)",
       "type": "process",
       "command": "C:\\Program Files\\One Identity\\One Identity Manager\\ImxClient.exe",
       "args": ["run-apiserver", "-B"],
@@ -16,86 +16,21 @@
       }
     },
     {
-      "label": "1IM: Watch Build (ccc)",
+      "label": "1im | repo | build qer & qbm",
       "type": "shell",
-      "command": "npx nx build ccc --configuration development --watch",
-      "options": { "cwd": "${workspaceFolder}/imxweb" },
-      "isBackground": true,
-      "presentation": { "group": "1im-dev", "reveal": "always" },
-      "problemMatcher": {
-        "owner": "ccc-watch",
-        "pattern": { "regexp": "^__never__$" },
-        "background": {
-          "activeBegin": true,
-          "beginsPattern": "Building entry point|File change detected",
-          "endsPattern": "Watching for file changes"
-        }
-      }
-    },
-    {
-      "label": "1IM: Watch Build (cccteam)",
-      "type": "shell",
-      "command": "npx nx build cccteam --configuration development --watch",
-      "options": { "cwd": "${workspaceFolder}/imxweb" },
-      "isBackground": true,
-      "presentation": { "group": "1im-dev", "reveal": "always" },
-      "problemMatcher": {
-        "owner": "cccteam-watch",
-        "pattern": { "regexp": "^__never__$" },
-        "background": {
-          "activeBegin": true,
-          "beginsPattern": "Building entry point|File change detected",
-          "endsPattern": "Watching for file changes"
-        }
-      }
-    },
-    {
-      "label": "1IM: Portal Dev Server (ccc)",
-      "type": "shell",
-      "command": "npx ng serve qer-app-portal --configuration development",
-      "options": { "cwd": "${workspaceFolder}/imxweb" },
-      "dependsOn": ["1IM: Watch Build (ccc)"],
-      "isBackground": true,
-      "presentation": { "group": "1im-dev", "reveal": "always" },
-      "problemMatcher": {
-        "owner": "portal-serve",
-        "pattern": { "regexp": "^__never__$" },
-        "background": {
-          "activeBegin": true,
-          "beginsPattern": "Building\\.\\.\\.|Changes detected",
-          "endsPattern": "Application bundle generation (complete|failed)"
-        }
-      }
-    },
-        {
-      "label": "1IM: Portal Dev Server (cccteam)",
-      "type": "shell",
-      "command": "npx ng serve qer-app-portal --configuration development",
-      "options": { "cwd": "${workspaceFolder}/imxweb" },
-      "dependsOn": ["1IM: Watch Build (cccteam)"],
-      "isBackground": true,
-      "presentation": { "group": "1im-dev", "reveal": "always" },
-      "problemMatcher": {
-        "owner": "portal-serve",
-        "pattern": { "regexp": "^__never__$" },
-        "background": {
-          "activeBegin": true,
-          "beginsPattern": "Building\\.\\.\\.|Changes detected",
-          "endsPattern": "Application bundle generation (complete|failed)"
-        }
-      }
-    },
 
-    {
-      "label": "1IM: Start Dev Environment (ccc)",
-      "dependsOn": ["1IM: API Server (imxclient)", "1IM: Portal Dev Server (ccc)"],
-      "problemMatcher": []
+      "command": "npx nx build qer",
+      "options": { "cwd": "${workspaceFolder}/imxweb" },
+      "group": "build",
+      "problemMatcher": ["$tsc"]
     },
-
-        {
-      "label": "1IM: Start Dev Environment (cccteam)",
-      "dependsOn": ["1IM: API Server (imxclient)", "1IM: Portal Dev Server (cccteam)"],
-      "problemMatcher": []
+    {
+      "label": "1im | repo | reset",
+      "type": "shell",
+      "command": "npx nx reset",
+      "options": { "cwd": "${workspaceFolder}/imxweb" },
+      "group": "build",
+      "problemMatcher": ["$tsc"]
     }
   ]
 }

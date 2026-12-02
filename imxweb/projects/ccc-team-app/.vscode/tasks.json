@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1im | ccc-team-app | ng serve ccc-team-app",
+      "type": "shell",
+      "command": "npx ng serve ccc-team-app --configuration development",
+      "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+
+    {
+      "label": "1im | ccc-team-app | ng build build ccc-team-app (production)",
+      "type": "shell",
+      "command": "npx ng build ccc-team-app --configuration production",
+      "options": { "cwd": "${workspaceFolder:repo}/imxweb" },
+      "problemMatcher": []
+    }
+  ]
+}

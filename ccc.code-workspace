@@ -1,0 +1,15 @@
+{
+  "folders": [
+    { "name": "repo", "path": "." },
+    { "name": "ccc", "path": "imxweb/projects/ccc" },
+    { "name": "cccteam", "path": "imxweb/projects/cccteam" },
+    { "name": "ccc-team-app", "path": "imxweb/projects/ccc-team-app" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "imxweb/projects/ccc": true,
+      "imxweb/projects/cccteam": true,
+      "imxweb/projects/ccc-team-app": true
+    }
+  }
+}
