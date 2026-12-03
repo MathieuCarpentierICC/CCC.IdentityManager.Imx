@@ -1,0 +1,11 @@
+{
+  "Title": "Team Overview",
+  "WebAppIndex": "portal",
+  "Translation": {
+    "Langs": ["en-US", "de-DE", "de", "en"]
+  },
+  "routeConfig": {
+    "login": "",
+    "start": "start"
+  }
+}
