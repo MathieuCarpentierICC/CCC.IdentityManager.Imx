@@ -36,6 +36,8 @@ import { EuiCoreModule, EuiMaterialModule } from '@elemental-ui/core';
 import { MissingTranslationHandler, TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { LoggerModule, NgxLoggerLevel } from 'ngx-logger';
 
+import { CccSqlWizardService } from './shared/ccc-sqlwizard.service'; // new
+
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { RECAPTCHA_V3_SITE_KEY } from 'ng-recaptcha-2';
 import {
@@ -49,6 +51,7 @@ import {
   MastHeadModule,
   Paginator,
   QbmModule,
+  SqlWizardApiService, // new
   UserMessageModule,
 } from 'qbm';
 import appConfigJson from '../appconfig.json';
@@ -110,6 +113,8 @@ import { StartComponent } from './start.component';
       deps: [AppInitializationService],
     },
     provideHttpClient(withInterceptorsFromDi()),
+
+    { provide: SqlWizardApiService, useClass: CccSqlWizardService }, // new
   ],
 })
 export class AppModule {}

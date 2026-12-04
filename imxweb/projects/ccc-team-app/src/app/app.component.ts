@@ -30,6 +30,9 @@ import { Subscription } from 'rxjs';
 
 import { AuthenticationService, ISessionState, SplashService } from 'qbm';
 
+// new import
+import { EuiTopNavigationItem, EuiTopNavigationItemType } from '@elemental-ui/core';
+
 @Component({
   selector: 'imx-root',
   styleUrls: ['./app.component.scss'],
@@ -40,6 +43,9 @@ export class AppComponent implements OnInit, OnDestroy {
   public isLoggedIn = false;
   public hideUserMessage = false;
   public showPageContent = true;
+
+  // new field, next to showPageContent
+  public menuItems: EuiTopNavigationItem[] = [];
 
   private readonly subscriptions: Subscription[] = [];
 
@@ -68,6 +74,9 @@ export class AppComponent implements OnInit, OnDestroy {
         }
 
         this.isLoggedIn = sessionState.IsLoggedIn ?? false;
+        // in the onSessionResponse subscription, right after this.isLoggedIn = ...
+        this.menuItems = this.isLoggedIn ? this.buildMenu() : [];
+
         if (this.isLoggedIn) {
           // Close the splash screen that opened in app service initialisation
           // Needs to close here when session is already logged in.
@@ -77,6 +86,14 @@ export class AppComponent implements OnInit, OnDestroy {
     );
 
     this.setupRouter();
+  }
+
+  // new method, above setupRouter()
+  private buildMenu(): EuiTopNavigationItem[] {
+    return [
+      { type: EuiTopNavigationItemType.RouterLink, text: 'Home', url: 'start' },
+      { type: EuiTopNavigationItemType.RouterLink, text: 'My team', url: 'team' },
+    ];
   }
 
   public async ngOnInit(): Promise<void> {

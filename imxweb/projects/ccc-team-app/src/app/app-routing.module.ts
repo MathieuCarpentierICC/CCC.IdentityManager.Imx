@@ -42,6 +42,12 @@ const routes: Routes = [
     canActivate: [RouteGuardService],
     resolve: [RouteGuardService],
   },
+  {
+    path: 'team', // new
+    loadChildren: () => import('./team/team.module').then((m) => m.TeamModule),
+    canActivate: [RouteGuardService],
+    resolve: [RouteGuardService],
+  },
   { path: '**', redirectTo: 'start' },
 ];
 

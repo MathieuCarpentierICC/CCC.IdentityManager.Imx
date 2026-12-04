@@ -1,5 +1,5 @@
 <div class="page">
-  <imx-mast-head> </imx-mast-head>
+  <imx-mast-head [menuItems]="menuItems"></imx-mast-head>
   <div class="pageContent">
     @if (isLoggedIn) {
       <imx-usermessage [hidden]="hideUserMessage"></imx-usermessage>
