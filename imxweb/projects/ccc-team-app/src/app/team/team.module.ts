@@ -7,9 +7,10 @@ import { CdrModule, DataViewModule } from 'qbm';
 
 import { TeamListComponent } from './team-list/team-list.component';
 import { TeamRoutingModule } from './team-routing.module';
+import { TeamMemberSidesheetComponent } from './team-member-sidesheet/team-member-sidesheet.component';
 
 @NgModule({
-  declarations: [TeamListComponent],
+  declarations: [TeamListComponent, TeamMemberSidesheetComponent],
   imports: [CommonModule, TeamRoutingModule, EuiCoreModule, MatButtonModule, MatProgressBarModule, DataViewModule, CdrModule],
 })
 export class TeamModule {}

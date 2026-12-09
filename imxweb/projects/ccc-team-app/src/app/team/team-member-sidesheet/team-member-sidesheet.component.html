@@ -1,0 +1,17 @@
+<div eui-sidesheet-content>
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  @for (cdr of cdrList(); track cdr.column.ColumnName) {
+    <imx-cdr-editor [cdr]="cdr" (controlCreated)="form.addControl(cdr.column.ColumnName, $event)"></imx-cdr-editor>
+  } @empty {
+    @if (!loading()) {
+      <p>No editable attributes are configured.</p>
+    }
+  }
+</div>
+
+<div eui-sidesheet-actions>
+  <button mat-flat-button color="primary" [disabled]="form.pristine || form.invalid || saving()" (click)="save()">Save</button>
+</div>
